@@ -80,7 +80,11 @@ app.UseExceptionHandler();
 
 app.UseCors("FrontendPolicy");
 
-app.UseHttpsRedirection();
+// Enable HTTPS redirection only outside Development
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseAuthentication();
 
